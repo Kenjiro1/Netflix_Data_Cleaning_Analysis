@@ -1,80 +1,94 @@
-## Netflix Data Analysis: A Importância da Limpeza e Visualização de Dados
-🎯 Objetivo
+## Dicionário de Dados - Netflix
 
-Este projeto utiliza uma base de dados da Netflix para demonstrar como a limpeza de dados e a análise exploratória (EDA) impactam diretamente a qualidade dos resultados em projetos de Machine Learning.
+Este dicionário de dados apresenta a descrição das variáveis presentes
+no conjunto de dados da Netflix, incluindo seus tipos, significados
+e exemplos de valores.
 
-A proposta é mostrar que, antes de utilizar ferramentas de AutoML ou modelos complexos, é fundamental compreender e preparar os dados.
+| Coluna | Tipo de dado | Descrição | Exemplos |
+|---|---|---|---|
+| `show_id` | String | Identificador único de cada registro no conjunto de dados. | s1, s3, s6 |
+| `type` | String | Tipo de conteúdo disponibilizado na plataforma. | Movie, TV Show |
+| `title` | String | Título do filme ou série. | Midnight Mass, Ganglands |
+| `director` | String | Nome do diretor ou dos diretores responsáveis pela produção. | Mike Flanagan |
+| `country` | String | País ou países associados à produção do conteúdo. | Brazil, United States |
+| `date_added` | String (Data) | Data em que o conteúdo foi adicionado ao catálogo da Netflix. | 9/25/2021 |
+| `release_year` | Inteiro | Ano de lançamento original do conteúdo. | 2020, 2021, 1993 |
+| `rating` | String | Classificação indicativa do conteúdo. | PG-13, TV-MA, R |
+| `duration` | String | Duração dos filmes em minutos ou quantidade de temporadas das séries. | 90 min, 1 Season |
+| `listed_in` | String | Gêneros ou categorias associados ao conteúdo. | Documentaries, Comedies |
 
-📊 O Problema
+### Observações
 
-Muitas equipes seguem o caminho:
+- **Valores ausentes:** algumas colunas, como `director` e `country`,
+  apresentam o valor `Not Given`, indicando informações não fornecidas.
 
-Dados Brutos → AutoML → Modelo
+- **Datas:** a coluna `date_added` está armazenada como String,
+  sendo recomendada sua conversão para o formato datetime.
 
-Sem perceber que dados inconsistentes, incompletos ou mal compreendidos podem gerar:
+- **Duração:** a coluna `duration` possui unidades diferentes:
+  minutos para filmes e temporadas para séries.
 
-Maior tempo de treinamento
-Maior custo computacional
-Modelos menos precisos
-Baixa explicabilidade
-Maior dificuldade de manutenção
+- **Categorias:** a coluna `listed_in` pode apresentar múltiplas
+  categorias em um mesmo registro, separadas por vírgulas.
 
-🧹 Por que Limpar os Dados?
-
-A limpeza dos dados ajuda a:
-
-Corrigir valores ausentes
-Padronizar categorias
-Remover duplicidades
-Ajustar formatos incorretos
-
-Com isso, os modelos trabalham com informações mais confiáveis e relevantes.
-
-📈 Por que Visualizar os Dados?
-
-A visualização permite identificar padrões e responder perguntas como:
-
-Quais países produzem mais conteúdo?
-Filmes ou séries são mais frequentes?
-Como o catálogo evoluiu ao longo dos anos?
-Quais gêneros são mais populares?
-
-Muitas vezes, essas respostas já geram valor para o negócio sem a necessidade de um modelo de Machine Learning.
-
-🤖 AutoML sem Entender os Dados
-
-Utilizar AutoML diretamente sobre dados brutos pode resultar em:
-
-Mais processamento
-Mais tempo de treinamento
-Maior custo em nuvem
-Modelos difíceis de explicar
-
-Ou seja, o problema não está no algoritmo, mas na qualidade dos dados fornecidos.
-
-💡 O que Este Projeto Demonstra
-Limpeza e preparação dos dados.
-Análise exploratória e visualizações.
-Identificação de padrões e histórias presentes nos dados.
-Comparação entre a abordagem baseada apenas em AutoML e uma abordagem orientada por análise de dados.
-Uso de modelos simples para validar hipóteses e gerar insights.
+- **Identificadores:** a coluna `show_id` possui 8.790 valores únicos,
+  enquanto `title` apresenta 8.787 títulos distintos.
 
 
-✅ Conclusão
+## Negócios
+### Dicionário de Classificações - Rating
 
-Antes de investir em modelos complexos, é importante entender os dados.
+A coluna `rating` representa a classificação indicativa dos conteúdos
+disponibilizados na Netflix.
 
-Uma boa limpeza e visualização podem:
+Essas classificações indicam a adequação dos filmes e séries
+a diferentes faixas etárias, considerando fatores como violência,
+linguagem, conteúdo sexual e outros temas sensíveis.
 
-Reduzir custos de treinamento
-Melhorar a qualidade dos resultados
-Facilitar a interpretação dos modelos
-Gerar insights valiosos para o negócio
+| Classificação | Significado | Descrição |
+|---|---|---|
+| `G` | General Audiences | Conteúdo apropriado para todas as idades. |
+| `PG` | Parental Guidance Suggested | Recomenda-se orientação dos responsáveis. |
+| `PG-13` | Parents Strongly Cautioned | Alguns conteúdos podem ser inadequados para menores de 13 anos. |
+| `R` | Restricted | Menores de 17 anos precisam estar acompanhados por um responsável adulto. |
+| `NC-17` | Adults Only | Não admite espectadores de 17 anos ou menos. |
+| `TV-Y` | All Children | Conteúdo destinado a crianças pequenas. |
+| `TV-Y7` | Directed to Older Children | Conteúdo destinado a crianças a partir de 7 anos. |
+| `TV-Y7-FV` | Fantasy Violence | Conteúdo para crianças a partir de 7 anos, com violência fantasiosa. |
+| `TV-G` | General Audience | Conteúdo televisivo adequado ao público geral. |
+| `TV-PG` | Parental Guidance Suggested | Recomenda-se orientação dos responsáveis. |
+| `TV-14` | Parents Strongly Cautioned | Conteúdo que pode ser inadequado para menores de 14 anos. |
+| `TV-MA` | Mature Audience Only | Conteúdo destinado ao público adulto. |
+| `NR` | Not Rated | Conteúdo não classificado. |
+| `UR` | Unrated | Conteúdo sem classificação atribuída. |
 
-A melhor pergunta não é:
+## Observações
 
-"Qual modelo devo usar?"
+- As classificações `G`, `PG`, `PG-13`, `R` e `NC-17`
+  são utilizadas principalmente para filmes.
 
-Mas sim:
+- As classificações iniciadas por `TV-` são utilizadas
+  principalmente para programas e séries de televisão.
 
-"O que os dados estão tentando me contar?"
+- `NR` e `UR` indicam conteúdos sem classificação indicativa
+  atribuída ou informada.
+
+- As classificações seguem sistemas utilizados nos Estados Unidos
+  e não correspondem diretamente às classificações indicativas brasileiras.
+
+- A coluna possui 14 classificações distintas no conjunto de dados analisado.
+## Meta-análise
+
+
+## Análise Exploratoria
+
+
+## Data Cleaning
+
+## Preprocessing
+
+## Model training
+
+## Model evaluation
+
+## Interface
